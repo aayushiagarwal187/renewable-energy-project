@@ -1,128 +1,211 @@
 # Renewable Energy Farm Management System
 
-A college-project implementation for managing solar, wind, hydroelectric and battery-storage facilities using **TimescaleDB (PostgreSQL)**, **FastAPI**, and **Streamlit + Plotly**.
+A centralized monitoring and management platform for renewable energy infrastructure, designed to oversee **solar, wind, hydroelectric and battery-storage facilities** through real-time sensor data, energy analytics and operational monitoring.
 
-## What is implemented here
+Built using **FastAPI, PostgreSQL (TimescaleDB), Streamlit and Plotly**, the system integrates time-series data management, facility administration, equipment monitoring and rule-based anomaly detection into a unified dashboard.
 
-### Member 2: Backend, analytics and API
-- FastAPI application with interactive API documentation.
-- Facility list/create/update endpoints with input validation.
-- Equipment, sensors, sensor-history and maintenance endpoints.
-- Overdue maintenance identification.
-- Rule-based anomaly detection for temperature, wind speed, irradiance, battery charge/health, vibration, voltage and invalid/suspect readings.
-- Per-facility and daily energy-generation statistics.
-- Supply agreement, regulatory inspection and carbon-credit read endpoints.
-- Parameterized SQL queries and database error handling.
+## Overview
 
-### Member 3: Frontend, dashboard and documentation
-- Streamlit dashboard with overview metrics.
-- Plotly generation, technology mix, equipment status and sensor-history charts.
-- Facility listing, add-facility form and facility-status update form.
-- Sensor history, equipment status, overdue maintenance and anomaly tables.
-- Supply agreements, inspections and carbon-credit sections.
-- Project run instructions and demo sequence below.
+Managing multiple renewable energy facilities requires continuous monitoring of energy generation, equipment performance, sensor readings and maintenance activities.
 
-The existing `database/` schema, sample data, verification SQL, documentation and `simulator/sensor_simulator.py` from the uploaded project are retained.
+This project addresses these requirements through a centralized platform that enables users to monitor facility operations, analyze energy-generation trends, identify abnormal sensor readings and track maintenance requirements.
 
-## 1. Requirements
+## Key Features
 
-- Python 3.10 or newer
-- A running TimescaleDB/PostgreSQL instance with the TimescaleDB extension enabled
-- The existing database schema and sample data scripts
+### Facility Management
+- View and manage renewable energy facilities across different technologies.
+- Add new facilities and update existing facility information.
+- Monitor facility status and associated equipment.
 
-## 2. Configure the database
+### Energy Analytics
+- Track energy generation across individual facilities.
+- Analyze daily energy-generation trends.
+- Visualize the distribution of different renewable energy technologies.
+- Explore generation statistics through interactive Plotly charts.
 
-1. In the project root, copy `.env.example` to `.env`.
-2. Set `DATABASE_URL` to the connection URL for your TimescaleDB instance. Do not commit or share `.env` because it can contain a password.
-3. Install dependencies:
+### Sensor Monitoring & Anomaly Detection
+- Store and retrieve time-series sensor readings using TimescaleDB.
+- Monitor parameters such as temperature, wind speed, irradiance, voltage, vibration and battery health.
+- Identify abnormal or potentially invalid readings using rule-based anomaly detection.
+- Visualize historical sensor data.
 
-   ```bash
-   python -m venv .venv
-   ```
+### Equipment & Maintenance
+- Monitor equipment status across facilities.
+- Maintain equipment maintenance records.
+- Identify overdue maintenance activities.
 
-   Windows PowerShell:
+### Operational & Regulatory Monitoring
+- View energy supply agreements.
+- Track regulatory inspection records.
+- Monitor carbon-credit records.
 
-   ```powershell
-   .\.venv\Scripts\Activate.ps1
-   pip install -r requirements.txt
-   ```
+## Technology Stack
 
-   macOS/Linux:
+| Component | Technologies |
+|---|---|
+| Backend | Python, FastAPI |
+| Database | PostgreSQL, TimescaleDB |
+| Frontend | Streamlit |
+| Data Visualization | Plotly |
+| Database Connectivity | psycopg2 |
+| Data Simulation | Python |
 
-   ```bash
-   source .venv/bin/activate
-   pip install -r requirements.txt
-   ```
+## System Architecture
 
-4. Execute `database/schema.sql` against the target database, followed by `database/sample_data.sql`. Use your database provider's SQL editor or `psql`/pgAdmin. Run sample data only once unless you have cleared the existing sample rows, because its explicit IDs are intended for a clean demo database.
-5. Run `database/verification_queries.sql` to verify the schema and sample data.
+The application follows a modular architecture consisting of three primary components:
 
-## 3. Start the FastAPI backend
+1. **Frontend:** Streamlit provides an interactive dashboard for facility management, sensor monitoring and data visualization.
+2. **Backend:** FastAPI exposes RESTful endpoints for facility operations, sensor data retrieval, maintenance tracking and analytics.
+3. **Database:** PostgreSQL with TimescaleDB stores relational project data and time-series sensor readings.
 
-From the project root, with the virtual environment active:
+A sensor simulator generates sample readings to demonstrate the data ingestion and monitoring workflow.
 
-```bash
-uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000
+```text
+          Sensor Simulator
+                 |
+                 v
+        TimescaleDB Database
+                 |
+                 v
+          FastAPI Backend
+                 |
+                 v
+        Streamlit Dashboard
+                 |
+                 v
+       Interactive Visualizations
 ```
 
-Check `http://127.0.0.1:8000/health`. A successful response includes `"status": "ok"` and database information. Open `http://127.0.0.1:8000/docs` to test endpoints interactively.
+## Project Structure
 
-## 4. Start the Streamlit dashboard
+```text
+Renewable-Energy-Farm-Management/
+│
+├── backend/
+│   └── main.py
+│
+├── frontend/
+│   └── app.py
+│
+├── database/
+│   ├── schema.sql
+│   ├── sample_data.sql
+│   └── verification_queries.sql
+│
+├── simulator/
+│   └── sensor_simulator.py
+│
+├── requirements.txt
+├── .env.example
+└── README.md
+```
 
-Open a **second terminal** in the project root, activate the same virtual environment, and run:
+## Getting Started
+
+### Prerequisites
+
+- Python 3.10+
+- PostgreSQL with TimescaleDB extension enabled
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone <repository-url>
+cd Renewable-Energy-Farm-Management
+```
+
+### 2. Set Up the Environment
+
+```bash
+python -m venv .venv
+```
+
+Activate the environment:
+
+**Windows:**
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+**macOS/Linux:**
+```bash
+source .venv/bin/activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Configure the Database
+
+- Create a PostgreSQL database with TimescaleDB enabled.
+- Configure the database connection in your `.env` file using `.env.example` as a reference.
+- Execute `database/schema.sql`.
+- Execute `database/sample_data.sql` to populate demonstration data.
+- Run `database/verification_queries.sql` to verify the setup.
+
+### 4. Start the Backend
+
+```bash
+uvicorn backend.main:app --reload
+```
+
+API documentation:
+
+`http://127.0.0.1:8000/docs`
+
+### 5. Launch the Dashboard
+
+In a separate terminal:
 
 ```bash
 streamlit run frontend/app.py
 ```
 
-Streamlit prints the local dashboard URL, usually `http://localhost:8501`.
+### 6. Generate Sensor Data
 
-If the backend is hosted somewhere other than `127.0.0.1:8000`, change `API_BASE_URL` in `.env` and restart Streamlit.
-
-## 5. Run the sensor simulator
-
-Open a **third terminal** in the project root, activate the environment, and run:
+In another terminal:
 
 ```bash
 python simulator/sensor_simulator.py
 ```
 
-The supplied simulator inserts a few cycles of readings for active sensors. Refresh the dashboard to see the new rows and updated charts. Confirm inserts using `/api/sensors/readings` or the database verification queries.
+Refresh the dashboard to explore newly generated sensor readings and updated analytics.
 
-## Main API routes
+## API Overview
 
-| Method | Route | Purpose |
-|---|---|---|
-| GET | `/health` | Verify API and database connection |
-| GET | `/api/regions` | Region list |
-| GET | `/api/facilities` | List facilities; optional `facility_type` and `status` filters |
-| POST | `/api/facilities` | Add a facility |
-| PATCH | `/api/facilities/{facility_id}` | Update facility fields |
-| GET | `/api/equipment` | Equipment; optional `facility_id` filter |
-| GET | `/api/sensors` | Sensor metadata |
-| GET | `/api/sensors/readings` | Time-series readings; optional `sensor_id`, `facility_id`, `limit` |
-| GET | `/api/maintenance?overdue_only=true` | Maintenance records or overdue tasks only |
-| POST | `/api/maintenance` | Create a maintenance record |
-| GET | `/api/analytics/energy` | Recorded generation grouped by facility |
-| GET | `/api/analytics/daily-energy?days=7` | Daily generation time series |
-| GET | `/api/alerts/anomalies` | Readings flagged by rule-based checks |
-| GET | `/api/agreements` | Supply agreements |
-| GET | `/api/inspections` | Regulatory inspections |
-| GET | `/api/carbon-credits` | Carbon credit records |
+The FastAPI backend exposes REST endpoints for:
 
-## Suggested demonstration flow
+- Facility and regional information
+- Equipment and sensor management
+- Historical sensor readings
+- Maintenance records and overdue task identification
+- Energy-generation analytics
+- Anomaly detection
+- Supply agreements and regulatory inspections
+- Carbon-credit records
 
-1. Show the TimescaleDB schema and explain that `sensor_readings` is the time-series table and uses the sensor/time relationship.
-2. Open `/health` and `/docs` to prove the API is connected to the database.
-3. Show the facility list and energy analytics in the dashboard.
-4. Add a demo facility through the form and show the new record in the dashboard/database.
-5. Run the sensor simulator, refresh the dashboard, and show recent readings and Plotly charts.
-6. Show the anomaly and overdue maintenance panels. Explain that the anomaly thresholds are demonstration rules, not a trained ML model.
-7. Show supply agreements, regulatory inspections and carbon credits.
+Interactive endpoint documentation is available through FastAPI's Swagger UI at `/docs`.
 
-## Notes / limitations
+## Current Scope & Future Enhancements
 
-- Configure the database URL yourself; credentials are deliberately not included in the project.
-- The anomaly detector is rule-based and designed to be explainable in a classroom demonstration.
-- The generation chart sums the readings labelled `ENERGY_GENERATION` in the selected database range. If readings are cumulative meter totals rather than interval energy, use deltas instead of a simple sum.
-- This is a prototype, not a production deployment. Before public deployment, restrict CORS, add authentication/authorization, use secrets management, and review anomaly thresholds and database permissions.
+The current implementation focuses on centralized monitoring, operational visibility and rule-based anomaly detection.
+
+Potential extensions include:
+
+- Machine learning-based anomaly detection using historical sensor data.
+- Energy-generation forecasting using time-series models.
+- Predictive maintenance based on equipment performance.
+- Automated alerts for abnormal operating conditions.
+- Role-based access control and facility-level user permissions.
+
+## Important Note
+
+This project is an academic prototype using simulated sensor readings and demonstration anomaly-detection thresholds. The anomaly detection component is rule-based and does not currently use a trained machine learning model.
+
+---
+
+**Developed as an academic project exploring renewable energy infrastructure management, time-series databases, backend development and interactive data analytics.**
